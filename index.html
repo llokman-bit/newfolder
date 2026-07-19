@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Message for Lay</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="duotone" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="
+      0.33 0.33 0.33 0 0
+      0.33 0.33 0.33 0 0
+      0.33 0.33 0.33 0 0
+      0    0    0    1 0" />
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="0.109 0.961"/>
+      <feFuncG type="table" tableValues="0.169 0.945"/>
+      <feFuncB type="table" tableValues="0.137 0.909"/>
+    </feComponentTransfer>
+  </filter>
+</svg>
+
+<nav class="dot-nav" aria-label="Slide navigation">
+  <button class="dot is-active" data-target="slide-1" aria-label="Go to slide 1"></button>
+  <button class="dot" data-target="slide-2" aria-label="Go to slide 2"></button>
+  <button class="dot" data-target="slide-3" aria-label="Go to slide 3"></button>
+  <button class="dot" data-target="slide-4" aria-label="Go to slide 4"></button>
+  <button class="dot" data-target="slide-5" aria-label="Go to slide 5"></button>
+  <button class="dot" data-target="slide-6" aria-label="Go to slide 6"></button>
+</nav>
+
+<main id="track">
+
+  <!-- Slide 1 — Opening -->
+  <section class="slide" id="slide-1">
+    <div class="slide-inner">
+      <p class="line line--intro">Hi Lay&mdash;</p>
+    </div>
+    <span class="scroll-hint" aria-hidden="true">scroll</span>
+  </section>
+
+  <!-- Slide 2 — Looking back -->
+  <section class="slide" id="slide-2">
+    <div class="slide-inner slide-inner--split">
+      <div class="photo-frame">
+        <img src="us.jpg" alt="" class="photo-duotone">
+      </div>
+      <div class="text-block">
+        <span class="eyebrow"></span>
+        <p class="line">This message is for you.</p>
+        
+
+        <p class="line line--muted">
+
+Last year I was lost. I was going through more than I probably let on, and there were nights I didn't know how I was going to get through the next day, let alone the next month.
+
+But you were there. Not because I asked you to be, but because that's just who you are. You listened when I needed to talk, and you stayed even on the days I probably wasn't easy to be around. You helped me through it more than you probably realize.
+
+I don't think I've ever properly said thank you for that. So instead of just saying it, I made you something. </p>
+        
+      </div>
+    </div>
+  </section>
+
+<!-- Slide 3 — The shift -->
+  <section class="slide" id="slide-3">
+    <div class="slide-inner">
+      <span class="eyebrow">Which is why</span>
+      <p class="line">I've been trying to think of a way to say thank you.</p>
+    </div>
+  </section>
+
+  <!-- Slide 4 — The shift -->
+  <section class="slide" id="slide-4">
+    <div class="slide-inner">
+      <span class="line line--pulse">This is not much, just a little gesture but I hope it shows how much you mean to me.</span>
+      <p class="line"></p>
+    </div>
+  </section>
+
+  <!-- Slide 5 — Anticipation -->
+  <section class="slide" id="slide-5">
+    <div class="slide-inner">
+      <p class="line line--pulse">Something simple felt right.</p>
+      <p class="line line--pulse">Something we have never done before.</p>
+    </div>
+  </section>
+
+  <!-- Slide 6 — The reveal -->
+  <section class="slide slide--dark" id="slide-6">
+    <div class="slide-inner">
+      <svg class="place-setting" viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- fork -->
+        <path class="draw-line" d="M40 10 V45 M48 10 V45 M56 10 V45 M40 45 Q40 55 48 55 Q56 55 56 45 V10" />
+        <path class="draw-line" d="M48 55 V105"/>
+        <!-- knife -->
+        <path class="draw-line" d="M150 10 C158 10 158 40 150 45 V105"/>
+        <!-- plate -->
+        <circle class="draw-line" cx="100" cy="70" r="34"/>
+        <circle class="draw-line" cx="100" cy="70" r="24"/>
+      </svg>
+      <p class="reveal-line">Dinner.<br>Just the two of us.<br>My treat.</p>
+    </div>
+  </section>
+
+  <!-- Slide 7 — RSVP -->
+  <section class="slide" id="slide-7">
+    <div class="slide-inner">
+      <div class="menu-card">
+        <span class="eyebrow"></span>
+        <h2 class="card-title">When works for you?</h2>
+        <p class="card-sub">Pick a night. I'll take care of the rest.</p>
+
+        <form id="rsvp-form" novalidate>
+          <div class="field">
+            <label for="rsvp-date">Date</label>
+            <input type="date" id="rsvp-date" name="date" min="2026-08-05" required>
+          </div>
+
+          <div class="field">
+            <label for="rsvp-time">Time</label>
+            <select id="rsvp-time" name="time" required>
+              <option value="" disabled selected>Choose a time</option>
+              <option value="6:30 PM">6:30 PM</option>
+              <option value="7:00 PM">7:00 PM</option>
+              <option value="7:30 PM">7:30 PM</option>
+              <option value="8:00 PM">8:00 PM</option>
+              <option value="8:30 PM">8:30 PM</option>
+            </select>
+          </div>
+
+          <button type="submit" id="rsvp-submit">Save the date</button>
+        </form>
+
+        <p class="rsvp-status" id="rsvp-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Confirmation overlay — locks the page and blooms once RSVP is sent -->
+<div class="confirm-overlay" id="confirm-overlay" aria-hidden="true">
+  <svg class="bloom" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g class="petal-1" transform="rotate(0 120 120)"><g class="petal" style="transform-origin:120px 120px"><path d="M120,120 C95,95 95,40 120,20 C145,40 145,95 120,120 Z"/></g></g>
+    <g class="petal-2" transform="rotate(45 120 120)"><g class="petal" style="transform-origin:120px 120px"><path d="M120,120 C95,95 95,40 120,20 C145,40 145,95 120,120 Z"/></g></g>
+    <g class="petal-3" transform="rotate(90 120 120)"><g class="petal" style="transform-origin:120px 120px"><path d="M120,120 C95,95 95,40 120,20 C145,40 145,95 120,120 Z"/></g></g>
+    <g class="petal-4" transform="rotate(135 120 120)"><g class="petal" style="transform-origin:120px 120px"><path d="M120,120 C95,95 95,40 120,20 C145,40 145,95 120,120 Z"/></g></g>
+    <g class="petal-5" transform="rotate(180 120 120)"><g class="petal" style="transform-origin:120px 120px"><path d="M120,120 C95,95 95,40 120,20 C145,40 145,95 120,120 Z"/></g></g>
+    <g class="petal-6" transform="rotate(225 120 120)"><g class="petal" style="transform-origin:120px 120px"><path d="M120,120 C95,95 95,40 120,20 C145,40 145,95 120,120 Z"/></g></g>
+    <g class="petal-7" transform="rotate(270 120 120)"><g class="petal" style="transform-origin:120px 120px"><path d="M120,120 C95,95 95,40 120,20 C145,40 145,95 120,120 Z"/></g></g>
+    <g class="petal-8" transform="rotate(315 120 120)"><g class="petal" style="transform-origin:120px 120px"><path d="M120,120 C95,95 95,40 120,20 C145,40 145,95 120,120 Z"/></g></g>
+    <circle class="bloom-center" cx="120" cy="120" r="12"/>
+  </svg>
+  <span class="eyebrow">Confirmed</span>
+  <p class="confirm-line" id="confirm-line">See you then.</p>
+  <div class="calendar-links" id="calendar-links">
+    <a href="#" id="gcal-link" target="_blank" rel="noopener">Add to Google Calendar</a>
+    <span class="calendar-sep">&middot;</span>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

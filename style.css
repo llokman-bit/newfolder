@@ -1,0 +1,505 @@
+/* ---------- tokens ---------- */
+:root {
+  --cream: #F5F1E8;
+  --deep-green: #1C2B23;
+  --mid-green: #3F5A48;
+  --warm-neutral: #C9BFA8;
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Inter', sans-serif;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--cream);
+  color: var(--deep-green);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--mid-green);
+  color: var(--cream);
+}
+
+:focus-visible {
+  outline: 2px solid var(--mid-green);
+  outline-offset: 4px;
+}
+
+/* ---------- track / scroll-snap ---------- */
+#track {
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+.slide {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  position: relative;
+  padding: 8vh 8vw;
+  overflow: hidden;
+}
+
+.slide--dark {
+  background: var(--deep-green);
+  color: var(--cream);
+}
+
+.slide-inner {
+  max-width: 640px;
+  width: 100%;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+}
+
+.slide-inner--left {
+  text-align: left;
+}
+
+.slide-inner--split {
+  max-width: 920px;
+  display: flex;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  text-align: left;
+}
+
+.photo-frame {
+  flex: 0 0 42%;
+  position: relative;
+  border: 1px solid var(--mid-green);
+  padding: 10px;
+}
+
+.photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--warm-neutral);
+  pointer-events: none;
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.photo-duotone {
+  filter: url(#duotone);
+}
+
+.text-block {
+  flex: 1;
+}
+
+.slide.is-visible .slide-inner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- type ---------- */
+.eyebrow {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mid-green);
+  margin-bottom: 1.25rem;
+}
+
+.slide--dark .eyebrow {
+  color: var(--warm-neutral);
+}
+
+.line {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 4.2vw, 2.6rem);
+  line-height: 1.35;
+  margin: 0 0 0.75rem 0;
+}
+
+.line--intro {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+}
+
+.line--muted {
+  color: var(--mid-green);
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+}
+
+.line--pulse {
+  animation: pulse 3.4s var(--ease) infinite;
+}
+
+.reveal-line {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  line-height: 1.25;
+  margin: 2rem 0 0 0;
+}
+
+/* ---------- slide 1 scroll hint ---------- */
+.scroll-hint {
+  position: absolute;
+  bottom: 6vh;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--warm-neutral);
+  opacity: 0;
+  animation: fadeInHint 1.2s var(--ease) 1.4s forwards;
+}
+
+/* ---------- place setting (signature element) ---------- */
+.place-setting {
+  width: min(60vw, 260px);
+  height: auto;
+  margin: 0 auto 1rem auto;
+  display: block;
+  overflow: visible;
+}
+
+.draw-line {
+  stroke: var(--warm-neutral);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke-dasharray: 340;
+  stroke-dashoffset: 340;
+}
+
+.slide.is-visible .draw-line {
+  animation: draw 1.8s var(--ease) forwards;
+}
+
+.slide.is-visible .draw-line:nth-child(2) { animation-delay: 0.15s; }
+.slide.is-visible .draw-line:nth-child(3) { animation-delay: 0.3s; }
+.slide.is-visible .draw-line:nth-child(4) { animation-delay: 0.45s; }
+.slide.is-visible .draw-line:nth-child(5) { animation-delay: 0.6s; }
+
+/* ---------- menu card (RSVP) ---------- */
+.menu-card {
+  background: var(--cream);
+  border: 1px solid var(--deep-green);
+  padding: 3rem 2.5rem;
+  position: relative;
+}
+
+.menu-card::before,
+.menu-card::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  height: 1px;
+  background: var(--warm-neutral);
+}
+
+.menu-card::before { top: 8px; }
+.menu-card::after { bottom: 8px; }
+
+.card-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  margin: 0 0 0.5rem 0;
+}
+
+.card-sub {
+  color: var(--mid-green);
+  font-size: 0.95rem;
+  margin: 0 0 2rem 0;
+}
+
+#rsvp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  text-align: left;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field label {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mid-green);
+}
+
+.field input,
+.field select {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--mid-green);
+  background: var(--cream);
+  color: var(--deep-green);
+  border-radius: 0;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.field select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--deep-green) 50%),
+                     linear-gradient(135deg, var(--deep-green) 50%, transparent 50%);
+  background-position: calc(100% - 18px) center, calc(100% - 13px) center;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+#rsvp-submit {
+  margin-top: 0.5rem;
+  padding: 0.9rem 1.2rem;
+  background: var(--deep-green);
+  color: var(--cream);
+  border: none;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s var(--ease), transform 0.2s var(--ease);
+}
+
+#rsvp-submit:hover { background: var(--mid-green); }
+#rsvp-submit:active { transform: scale(0.98); }
+
+#rsvp-submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.rsvp-status {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  min-height: 1.2em;
+  color: var(--mid-green);
+}
+
+/* ---------- confirmation overlay ---------- */
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s var(--ease);
+  z-index: 100;
+  padding: 2rem;
+  text-align: center;
+}
+
+.confirm-overlay.is-active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.bloom {
+  width: min(58vw, 280px);
+  height: auto;
+  margin-bottom: 1rem;
+  overflow: visible;
+}
+
+.petal {
+  transform: scale(0);
+  opacity: 0;
+  fill: var(--mid-green);
+  fill-opacity: 0.55;
+  stroke: var(--deep-green);
+  stroke-width: 1.2;
+}
+
+.bloom-center {
+  fill: var(--deep-green);
+  opacity: 0;
+  transform: scale(0);
+  transform-origin: 120px 120px;
+}
+
+.confirm-overlay.is-active .petal {
+  animation: bloom-petal 0.9s var(--ease) forwards;
+}
+
+.confirm-overlay.is-active .bloom-center {
+  animation: bloom-petal 0.6s var(--ease) 0.7s forwards;
+}
+
+.confirm-overlay.is-active .petal-1 .petal { animation-delay: 0s; }
+.confirm-overlay.is-active .petal-2 .petal { animation-delay: 0.07s; }
+.confirm-overlay.is-active .petal-3 .petal { animation-delay: 0.14s; }
+.confirm-overlay.is-active .petal-4 .petal { animation-delay: 0.21s; }
+.confirm-overlay.is-active .petal-5 .petal { animation-delay: 0.28s; }
+.confirm-overlay.is-active .petal-6 .petal { animation-delay: 0.35s; }
+.confirm-overlay.is-active .petal-7 .petal { animation-delay: 0.42s; }
+.confirm-overlay.is-active .petal-8 .petal { animation-delay: 0.49s; }
+
+.confirm-overlay .eyebrow {
+  opacity: 0;
+  transition: opacity 0.8s var(--ease) 1.1s;
+}
+
+.confirm-overlay.is-active .eyebrow {
+  opacity: 1;
+}
+
+.confirm-line {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  color: var(--deep-green);
+  opacity: 0;
+  margin: 0;
+  transition: opacity 0.9s var(--ease) 1.25s;
+}
+
+.confirm-overlay.is-active .confirm-line {
+  opacity: 1;
+}
+
+.calendar-links {
+  margin-top: 1.6rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  opacity: 0;
+  transition: opacity 0.9s var(--ease) 1.6s;
+}
+
+.confirm-overlay.is-active .calendar-links {
+  opacity: 1;
+}
+
+.calendar-links a {
+  color: var(--deep-green);
+  text-decoration: none;
+  border-bottom: 1px solid var(--warm-neutral);
+  padding-bottom: 2px;
+  transition: border-color 0.3s var(--ease);
+}
+
+.calendar-links a:hover {
+  border-color: var(--deep-green);
+}
+
+.calendar-sep {
+  color: var(--warm-neutral);
+}
+
+@keyframes bloom-petal {
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ---------- dot nav ---------- */
+.dot-nav {
+  position: fixed;
+  right: 2.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  z-index: 10;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--mid-green);
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.dot.is-active {
+  background: var(--deep-green);
+  transform: scale(1.3);
+}
+
+/* ---------- keyframes ---------- */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@keyframes fadeInHint {
+  to { opacity: 0.8; }
+}
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ---------- motion & small-screen accommodations ---------- */
+@media (prefers-reduced-motion: reduce) {
+  #track { scroll-behavior: auto; }
+  .slide-inner, .draw-line, .line--pulse, .scroll-hint,
+  .petal, .bloom-center, .confirm-overlay .eyebrow, .confirm-line, .calendar-links {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .confirm-overlay .petal, .confirm-overlay .bloom-center {
+    transform: scale(1) !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .slide-inner--split {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .photo-frame {
+    flex: 0 0 auto;
+    width: min(70vw, 320px);
+  }
+
+  .text-block {
+    text-align: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .dot-nav { right: 1rem; }
+  .menu-card { padding: 2.2rem 1.5rem; }
+  .slide { padding: 6vh 6vw; }
+}
